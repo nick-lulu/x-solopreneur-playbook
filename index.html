@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 一人公司变现知识库 · 头部博主实盘拆解与 90 天实操手册</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --obsidian: #0B1120;
+      --indigo: #4338CA;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      --emerald: #047857;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --sky: #0369A1;
+      --sky-bg: #F0F9FF;
+      --sky-border: #BAE6FD;
+
+      --rose: #BE123C;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--obsidian);
+      white-space: nowrap;
+    }
+
+    .brand-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .tab-btn.active { background: var(--obsidian); color: #FFFFFF; }
+
+    .print-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--bg-subtle); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0B1120 0%, #1E1B4B 55%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 38px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero-badge {
+      font-size: 11.5px; font-weight: 650; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+    }
+    .hero-badge.accent {
+      background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.4); color: #A7F3D0;
+    }
+
+    .hero h1 {
+      font-size: 28px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px; color: rgba(226, 232, 240, 0.86); max-width: 760px; margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-stat span { display: block; font-size: 11.5px; color: rgba(203, 213, 225, 0.78); margin-bottom: 2px; }
+    .hero-stat strong { font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Section */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .filter-btn.active { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+    /* Creator Cards */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .creator-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .creator-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .creator-card.hidden { display: none; }
+
+    .creator-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .creator-name {
+      font-size: 16.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .creator-handle {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sky);
+      text-decoration: none;
+      margin-top: 2px;
+    }
+    .creator-handle:hover { text-decoration: underline; }
+
+    .rev-badge {
+      font-size: 12px;
+      font-weight: 750;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 5px;
+    }
+    .p-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .p-amber { background: var(--amber-bg); color: var(--amber); }
+    .p-sky { background: var(--sky-bg); color: var(--sky); }
+    .p-rose { background: var(--rose-bg); color: var(--rose); }
+    .p-slate { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .creator-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .creator-meta strong { color: var(--text-primary); font-weight: 650; }
+
+    .takeaway-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--indigo);
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .data-table th, .data-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Funnel Steps */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .funnel-step {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 13px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .funnel-step.s1 { border-top: 3px solid #64748B; }
+    .funnel-step.s2 { border-top: 3px solid #0284C7; }
+    .funnel-step.s3 { border-top: 3px solid #4338CA; }
+    .funnel-step.s4 { border-top: 3px solid #D97706; }
+    .funnel-step.s5 { border-top: 3px solid #059669; }
+
+    .f-stage { font-size: 11px; font-weight: 750; color: var(--text-muted); }
+    .f-title { font-size: 14px; font-weight: 750; color: var(--text-primary); }
+    .f-price { font-size: 12px; font-weight: 700; color: var(--emerald); }
+    .f-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* Grid Layouts */
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .info-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: #FFFFFF;
+    }
+
+    .info-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+    .info-card p, .info-card li { font-size: 13.2px; color: var(--text-secondary); line-height: 1.6; }
+    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .info-card li { padding-left: 13px; position: relative; }
+    .info-card li::before { content: "•"; position: absolute; left: 0; color: var(--indigo); font-weight: 700; }
+
+    /* Tech Stack Grid */
+    .stack-card {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .stack-card h4 { font-size: 13.5px; font-weight: 750; color: var(--obsidian); margin-bottom: 8px; }
+    .stack-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tool-chip {
+      font-size: 12px; font-weight: 650; background: #FFFFFF;
+      border: 1px solid var(--border-light); padding: 3px 9px; border-radius: 6px; color: var(--text-primary);
+    }
+    .stack-why { font-size: 12.2px; color: var(--text-secondary); }
+
+    /* Checklist */
+    .progress-wrap { display: flex; align-items: center; gap: 10px; }
+    .progress-text { font-size: 13px; font-weight: 700; color: var(--emerald); font-variant-numeric: tabular-nums; }
+    .progress-track { width: 130px; height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.25s ease; }
+    .reset-btn {
+      font-size: 12px; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border-light); background: #FFFFFF; color: var(--text-secondary); cursor: pointer;
+    }
+
+    .phase-block { margin-bottom: 20px; }
+    .phase-block:last-child { margin-bottom: 0; }
+    .phase-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed var(--border-light);
+    }
+    .phase-title { font-size: 14.5px; font-weight: 750; }
+
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 15px; border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); background: #FFFFFF; cursor: pointer;
+    }
+    .task-item:hover { background: #FAFBFD; border-color: var(--border-strong); }
+    .task-item.done { background: #F8FAFC; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+    .task-item.done .task-detail { color: #94A3B8; }
+
+    .task-cb {
+      appearance: none; -webkit-appearance: none;
+      width: 18px; height: 18px; min-width: 18px;
+      border: 1.8px solid #94A3B8; border-radius: 5px; margin-top: 2px;
+      cursor: pointer; position: relative; background: #FFFFFF;
+    }
+    .task-cb:checked { background: var(--emerald); border-color: var(--emerald); }
+    .task-cb:checked::after {
+      content: ""; position: absolute; left: 5px; top: 2px;
+      width: 4.5px; height: 8.5px; border: solid #FFFFFF;
+      border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .task-title { font-size: 14px; font-weight: 650; display: block; margin-bottom: 2px; }
+    .task-detail { font-size: 12.8px; color: var(--text-secondary); line-height: 1.55; }
+
+    .footer {
+      text-align: center; font-size: 12.5px; color: var(--text-muted);
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 900px) {
+      .hero-stats, .funnel-grid { grid-template-columns: repeat(2, 1fr); }
+      .creator-grid, .two-col, .three-col { grid-template-columns: 1fr; }
+      .data-table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 22px; }
+      .hero-stats, .funnel-grid { grid-template-columns: 1fr; }
+      .section { padding: 20px 16px; }
+    }
+
+    @media print {
+      .top-nav, .filter-bar, .reset-btn { display: none; }
+      .tab-panel { display: block !important; }
+      body { background: #FFFFFF; padding: 0; }
+      .hero, .section, .creator-card, .info-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-x">𝕏</span>
+        <span>一人公司变现知识库</span>
+      </div>
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="creators" role="tab" aria-selected="true">10 大标杆博主</button>
+        <button class="tab-btn" data-tab="models" role="tab" aria-selected="false">商业模式与漏斗</button>
+        <button class="tab-btn" data-tab="growth" role="tab" aria-selected="false">冷启动与工具栈</button>
+        <button class="tab-btn" data-tab="sop" role="tab" aria-selected="false">90 天实操 SOP</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">导出 PDF</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-badges">
+        <span class="hero-badge accent">2025–2026 X (Twitter) 实盘复盘精选</span>
+        <span class="hero-badge">AI-Native 独立开发</span>
+        <span class="hero-badge">Build in Public</span>
+      </div>
+      <h1>X 平台「一人公司」赚钱方法论与头部案例知识库</h1>
+      <p class="hero-sub">定向拆解海内外 10 位顶级 Solopreneur / 独立开发者的高赞长推与真实收入复盘，系统提炼 4 大高毛利商业模式、X 零粉冷启动打法、定价铁律与极简 AI 全栈工具。</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span>拆解标杆样本</span>
+          <strong>10 位海内外头部 X 博主</strong>
+        </div>
+        <div class="hero-stat">
+          <span>核心变现范式</span>
+          <strong>4 大高利润商业模型</strong>
+        </div>
+        <div class="hero-stat">
+          <span>2026 关键拐点</span>
+          <strong>写代码零壁垒 · 分发与选品为王</strong>
+        </div>
+        <div class="hero-stat">
+          <span>运营杠杆特征</span>
+          <strong>0 员工 · 90%+ 边际毛利</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 10 位海内外头部 X 博主实盘案例库                      -->
+    <!-- ========================================================= -->
+    <div class="tab-panel active" id="panel-creators">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">01</span>海内外 10 大一人公司标杆博主（按赛道筛选）</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="按赛道筛选博主">
+          <button class="filter-btn active" data-filter="all">全部标杆 (10)</button>
+          <button class="filter-btn" data-filter="saas">AI / Micro-SaaS 矩阵 (4)</button>
+          <button class="filter-btn" data-filter="content">内容 IP &amp; 数字产品 (2)</button>
+          <button class="filter-btn" data-filter="service">产品化服务 (1)</button>
+          <button class="filter-btn" data-filter="cn">中文出海 SEO / AI (3)</button>
+        </div>
+
+        <div class="creator-grid">
+
+          <!-- 1. Pieter Levels -->
+          <article class="creator-card" data-cat="saas">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Pieter Levels</div>
+                <a class="creator-handle" href="https://x.com/levelsio" target="_blank" rel="noopener">@levelsio ↗</a>
+              </div>
+              <span class="rev-badge">数百万美元 ARR</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-indigo">Micro-SaaS 矩阵鼻祖</span>
+              <span class="pill p-slate">0 员工</span>
+              <span class="pill p-slate">PhotoAI / Nomad List / RemoteOK</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>一人运营多个细分刚需 SaaS + 自动化目录站（AI 摄影、远程招聘、数字游民社区），极高毛利、几乎零人工客服。</div>
+              <div><strong>获客与冷启动：</strong>X 平台全程 Build in Public，晒真实 Stripe 收入与流量曲线；把每一次新品上线做成 X 直播级事件。</div>
+              <div><strong>定价策略：</strong>SaaS 订阅（$29–$299/月）+ 招聘信息单次高价发布费（$299+）。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>拒绝过度工程化，用最简技术栈 + AI 几天内把 MVP 推向市场，靠“高频试错矩阵”博取 5% 的超级爆款。</div>
+          </article>
+
+          <!-- 2. Marc Lou -->
+          <article class="creator-card" data-cat="saas">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Marc Lou</div>
+                <a class="creator-handle" href="https://x.com/marc_louvion" target="_blank" rel="noopener">@marc_louvion ↗</a>
+              </div>
+              <span class="rev-badge">$1M+ 累计年收</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-indigo">“卖铲子”典范</span>
+              <span class="pill p-slate">ShipFast / CodeFast</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>把自己在独立开发中反复用到的代码模板（登录/支付/SEO/邮件）打包成 <strong>ShipFast</strong> 卖给想出海的开发者，再延伸到教学产品 CodeFast。</div>
+              <div><strong>获客与冷启动：</strong>极具辨识度的幽默短视频 + Product Hunt 与 X 联合引爆，用极强人格魅力绑定开发者群体。</div>
+              <div><strong>定价策略：</strong>一次性买断（$199–$299）降低决策门槛，现金流极快。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>掏金热里最稳的是“卖铲子”；把你解决自身痛点的内部工作流产品化，就是天然的刚需商品。</div>
+          </article>
+
+          <!-- 3. Danny Postma -->
+          <article class="creator-card" data-cat="saas">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Danny Postma</div>
+                <a class="creator-handle" href="https://x.com/dannypostma" target="_blank" rel="noopener">@dannypostma ↗</a>
+              </div>
+              <span class="rev-badge">百万美元级 AI 商业摄影</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-indigo">AI 实用工具</span>
+              <span class="pill p-amber">1% 转化红线法则</span>
+              <span class="pill p-slate">HeadshotPro / Headlime</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>从早期电子书彻底转向“自动化软件效用（Software Utility）”，用 AI 一键生成商务证件照，切中个人与企业团队刚需。</div>
+              <div><strong>获客与冷启动：</strong>把 X 当作实时试金石——快速上线落地页发推测试，同时深耕 Programmatic SEO（程序化 SEO）吃长尾词。</div>
+              <div><strong>定价策略：</strong>按套买断（$29–$59/套）+ 企业团队批量包。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律（1% 法则）：</strong>落地页访客→注册/购买转化率低于 1% 时，绝不花几个月“转型优化”，立刻砍掉换下一个！</div>
+          </article>
+
+          <!-- 4. Tony Dinh -->
+          <article class="creator-card" data-cat="saas">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Tony Dinh</div>
+                <a class="creator-handle" href="https://x.com/tdinh_me" target="_blank" rel="noopener">@tdinh_me ↗</a>
+              </div>
+              <span class="rev-badge">~$140K MRR / $1.7M+ ARR</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-indigo">AI 套壳天花板</span>
+              <span class="pill p-slate">TypingMind / Xnapper</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>在越南独自面向全球构建 Better UI for ChatGPT/Claude（TypingMind），主打团队协作、提示词库与私有部署，此前还成功出售过 BlackMagic.so。</div>
+              <div><strong>获客与冷启动：</strong>极度透明的公开数据复盘（从 $1 到 $100K MRR 里程碑），在 AI 浪潮第一周抢占先发心智。</div>
+              <div><strong>定价策略：</strong>个人一次性买断引流 + B2B 团队/企业级按席位高价订阅。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>不要看不起“套壳”——只要在交互体验、工作流整合与企业权限上比官方更好用，全球用户就愿意持续买单。</div>
+          </article>
+
+          <!-- 5. Brett Williams -->
+          <article class="creator-card" data-cat="service">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Brett Williams</div>
+                <a class="creator-handle" href="https://x.com/BrettFromDJ" target="_blank" rel="noopener">@BrettFromDJ ↗</a>
+              </div>
+              <span class="rev-badge">$1.5M–$2M+ ARR</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-rose">产品化服务天花板</span>
+              <span class="pill p-slate">DesignJoy</span>
+              <span class="pill p-slate">0 员工 · 0 会议</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>一人“无限设计订阅制”机构。彻底取消销售电话与需求会议，客户全通过 Trello 看板异步提单，24–48 小时逐个交付。</div>
+              <div><strong>获客与冷启动：</strong>2022 年在 X 公开收入、反共识吐槽传统外包并分享异步交付流，3 周内攒出 100+ 企业候补名单。</div>
+              <div><strong>定价策略：</strong><strong>~$5,000 / 月</strong>固定月费，同时服务 20–30 位客户，软件成本不到 $95/月。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>当需求超出个人承载上限时，<strong>绝不招人扩张管理成本，而是直接涨价</strong>——用价格筛选最优质客户。</div>
+          </article>
+
+          <!-- 6. Justin Welsh -->
+          <article class="creator-card" data-cat="content">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Justin Welsh</div>
+                <a class="creator-handle" href="https://x.com/thejustinwelsh" target="_blank" rel="noopener">@thejustinwelsh ↗</a>
+              </div>
+              <span class="rev-badge">数百万美元 · 90%+ 毛利</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-amber">内容系统化变现</span>
+              <span class="pill p-slate">Saturday Solopreneur</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>无代码纯内容与数字教育帝国。靠极简写作体系把 X &amp; LinkedIn 公域流量沉淀至周刊邮件列表，转化自助数字课程与赞助商广告。</div>
+              <div><strong>获客与冷启动：</strong>独创 <strong>5-12-3 内容复用系统</strong>，把一个核心观点拆解为多平台模板，零广告投放实现日更复利。</div>
+              <div><strong>定价策略：</strong>低价入门课（$150）→ 旗舰课（$500–$1,500）+ 高客单 Newsletter 赞助位。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>把社交平台的“租来流量”第一时间导流到自有邮件列表（Newsletter），用一次制作、无限复制的数字产品放大时间杠杆。</div>
+          </article>
+
+          <!-- 7. Dan Koe -->
+          <article class="creator-card" data-cat="content">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">Dan Koe</div>
+                <a class="creator-handle" href="https://x.com/thedankoe" target="_blank" rel="noopener">@thedankoe ↗</a>
+              </div>
+              <span class="rev-badge">$4M+ 年收生态</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-amber">超级个体 IP + 软件</span>
+              <span class="pill p-slate">Digital Economics / Kortex</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>将哲学、心理学与现代数字商业交叉融合，先用高共鸣长文建立思想权威，再通过课程、图书与自研写作软件（Kortex）形成生态闭环。</div>
+              <div><strong>获客与冷启动：</strong>一篇深度长文（Newsletter/YouTube）拆成一周的 X 短推与 Threads，持续输出反平庸、反打工的强观点钩子。</div>
+              <div><strong>定价策略：</strong>免费深度周刊 → $30–$150 模板/入门品 → $300–$1,000+ 体系课 → 软件月度订阅。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>“你就是细分赛道本身（You are the niche）”；用媒体（Media）建立信任，再用代码（Code）承接长期复购。</div>
+          </article>
+
+          <!-- 8. 哥飞 -->
+          <article class="creator-card" data-cat="cn">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">哥飞（中文出海圈标杆）</div>
+                <a class="creator-handle" href="https://x.com/gefei_" target="_blank" rel="noopener">@gefei_ ↗</a>
+              </div>
+              <span class="rev-badge">出海 SEO + 社群双飞轮</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-sky">SEO 选词方法论</span>
+              <span class="pill p-slate">工具站矩阵</span>
+              <span class="pill p-slate">中文独立出海</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>用 Google Trends / Ahrefs 挖掘海外“软柿子”长尾搜索词，用 AI 极速搭建垂直工具站，靠 <strong>Google AdSense 广告 + SaaS 积分/订阅</strong>赚取美元。</div>
+              <div><strong>获客与冷启动：</strong>Google 自然搜索 SEO 为主、X 公开复盘为辅；强调“先上线拿数据，不纠结完美创意”，靠多站矩阵跑出稳定现金流。</div>
+              <div><strong>定价策略：</strong>免费流量挂 AdSense / 联盟分成 + 高级 AI 功能按次积分包或月订阅。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>用户的每一次搜索都是一个待解决的痛点；用“选词系统 + AI 极速建站”吃掉大厂看不上的细分长尾需求。</div>
+          </article>
+
+          <!-- 9. 刘小排 -->
+          <article class="creator-card" data-cat="cn">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">刘小排</div>
+                <a class="creator-handle" href="https://x.com/codepi" target="_blank" rel="noopener">@codepi ↗</a>
+              </div>
+              <span class="rev-badge">独立开发实战 &amp; 思辨</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-sky">0→1 产品冷启动</span>
+              <span class="pill p-slate">事事顺利社群</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>聚焦独立开发者从 0 到 1 的产品定位、商业模式选择与真实复盘，结合独立产品收入与高质量开发者社群。</div>
+              <div><strong>获客与冷启动：</strong>长期输出高思辨、去焦虑的实战长推与博客复盘，在中文 X 圈层沉淀极高信任度与自然口碑传播。</div>
+              <div><strong>定价策略：</strong>聚焦高价值垂类需求与小而美付费订阅，避免陷入低价内卷。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>独立开发最大的门槛不是技术，而是彻底摆脱“打工交付思维”，建立以“用户付费意愿”为核心的商业闭环。</div>
+          </article>
+
+          <!-- 10. 归藏 -->
+          <article class="creator-card" data-cat="cn">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">归藏</div>
+                <a class="creator-handle" href="https://x.com/op7418" target="_blank" rel="noopener">@op7418 ↗</a>
+              </div>
+              <span class="rev-badge">AI 应用落地 + 影响力变现</span>
+            </div>
+            <div class="tag-row">
+              <span class="pill p-sky">AI 前沿捕手</span>
+              <span class="pill p-slate">Vibe Coding / 工作流</span>
+            </div>
+            <div class="creator-meta">
+              <div><strong>商业模式：</strong>第一时间追踪全球最新 AI 模型与工具能力，将其转化为可落地的独立应用、Prompt/工作流以及高密度评测内容，实现产品 + 商单 + 咨询多元变现。</div>
+              <div><strong>获客与冷启动：</strong>在 X 与即刻抢占每一次 AI 新模型发布的“黄金 24 小时”实测红利，自带极高转发率与涨粉效率。</div>
+              <div><strong>定价策略：</strong>前沿 AI 工具体验产品 + 高客单品牌合作 / 商业咨询。</div>
+            </div>
+            <div class="takeaway-box"><strong>核心金律：</strong>把“信息差 + 执行速度”做到极致——在新技术发布的第一天做出直观可玩的 Demo，就是最好的免费流量密码。</div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 商业模式对比、变现漏斗与定价铁律                     -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-models">
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">01</span>四大一人公司变现模式横向对比</h2>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>变现模式</th>
+              <th>代表博主</th>
+              <th>冷启动难度</th>
+              <th>毛利率 / 杠杆</th>
+              <th>典型定价</th>
+              <th>最适合谁？</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. AI / Micro-SaaS 矩阵</strong></td>
+              <td>Pieter Levels, Marc Lou, Tony Dinh</td>
+              <td>中等（需持续获客）</td>
+              <td>85%–95%（代码 24h 赚钱）</td>
+              <td>$19–$99/月 或 $199 买断</td>
+              <td>会用 AI 编程（Cursor/Claude）、擅长快速做工具和试错的人</td>
+            </tr>
+            <tr>
+              <td><strong>2. 出海 SEO 工具站</strong></td>
+              <td>哥飞、Danny Postma</td>
+              <td>较低（靠自然搜索）</td>
+              <td>90%+（长尾流量复利）</td>
+              <td>AdSense 广告 + 积分包/订阅</td>
+              <td>擅长数据分析、选词（SEO）、愿意批量执行上线的人</td>
+            </tr>
+            <tr>
+              <td><strong>3. 产品化服务 (Productized)</strong></td>
+              <td>Brett Williams (DesignJoy)</td>
+              <td><strong>最低（最快出首单）</strong></td>
+              <td>80%+（高客单低人力）</td>
+              <td>$2,000–$5,000 / 月</td>
+              <td>具备资深专业技能（设计/开发/自动化/咨询）、想立刻高客单变现的人</td>
+            </tr>
+            <tr>
+              <td><strong>4. 内容 IP &amp; 数字产品</strong></td>
+              <td>Justin Welsh, Dan Koe</td>
+              <td>前期慢、后期极快</td>
+              <td>95%+（零边际成本）</td>
+              <td>$30 入门 → $500+ 旗舰课</td>
+              <td>擅长表达、写作、结构化复盘，愿意日更打造个人品牌的人</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">02</span>高转化一人公司 5 层价值漏斗（Justin Welsh / Dan Koe 模型）</h2>
+        </div>
+
+        <div class="funnel-grid">
+          <div class="funnel-step s1">
+            <span class="f-stage">LAYER 01 · TOF</span>
+            <div class="f-title">X / 社媒公域获客</div>
+            <div class="f-price">免费 · 每日曝光</div>
+            <p class="f-desc">高共鸣短推、踩坑复盘长推、Stripe 收入截图与热点评论截流，零广告费获取精准关注。</p>
+          </div>
+          <div class="funnel-step s2">
+            <span class="f-stage">LAYER 02 · MOF</span>
+            <div class="f-title">免费诱饵 &amp; 邮件沉淀</div>
+            <div class="f-price">免费 · 换取邮箱</div>
+            <p class="f-desc">提供 Notion 模板、PDF 清单或 7 天邮件课，把平台“租来粉丝”沉淀为自有 Newsletter 资产。</p>
+          </div>
+          <div class="funnel-step s3">
+            <span class="f-stage">LAYER 03 · BOF</span>
+            <div class="f-title">低价冲动消费品</div>
+            <div class="f-price">$29 – $150</div>
+            <p class="f-desc">轻量模板、微型工具或买断制小课，低门槛筛选出真正有付费意愿的种子客户。</p>
+          </div>
+          <div class="funnel-step s4">
+            <span class="f-stage">LAYER 04 · CORE</span>
+            <div class="f-title">旗舰产品 / 高客单方案</div>
+            <div class="f-price">$300 – $1,500+</div>
+            <p class="f-desc">解决核心痛点的体系化课程、代码脚手架（ShipFast）或 B2B 团队版软件授权。</p>
+          </div>
+          <div class="funnel-step s5">
+            <span class="f-stage">LAYER 05 · MRR</span>
+            <div class="f-title">订阅制 / 社区复购</div>
+            <div class="f-price">$29 – $5,000 / 月</div>
+            <p class="f-desc">SaaS 月费、私有付费社区或异步产品化服务，锁定长期可预测的月经常性收入（MRR）。</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>💡 定价 4 大反直觉铁律</h3>
+            <ul>
+              <li><strong>绝不靠低价竞争</strong>：低价客户往往客服成本最高；用高价筛选最认同价值的客户（如 DesignJoy 涨到 $5k/月）。</li>
+              <li><strong>买断制适合冷启动，订阅制做长线</strong>：新工具可先用“一次性买断（LTD）”快速回笼现金流并验证需求，成熟后再推团队月订阅。</li>
+              <li><strong>按价值而非成本定价</strong>：能帮企业省下 10 小时或赚到 $10,000 的工具，定价 $99/月毫无心理负担。</li>
+              <li><strong>先挂支付链接再打磨功能</strong>：用 Stripe Checkout 先验证是否有人真掏钱，切忌闭门造车半年。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>⚠️ 90% 新手死掉的 4 个深坑</h3>
+            <ul>
+              <li><strong>爱上创意而非数据</strong>：无视 Danny Postma 的 1% 转化红线，在没人买单的产品上死磕半年。</li>
+              <li><strong>只写代码不做分发</strong>：2026 年开发只占 30%，剩下 70% 必须是 SEO、X 公开构建与找前 10 个付费用户。</li>
+              <li><strong>技术栈过度设计</strong>：还没拿到 $1 收入就折腾微服务、K8s；头部大V全靠极简单体架构赚百万美金。</li>
+              <li><strong>只做免费功能不敢收费</strong>：免费用户的夸奖毫无参考价值，只有愿意刷卡的人才能告诉你真实需求。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: X 冷启动增长引擎 & 2026 AI-Native 工具栈            -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-growth">
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">01</span>X 平台 0 粉丝冷启动 3 大实战打法</h2>
+        </div>
+
+        <div class="three-col">
+          <div class="info-card">
+            <h3>1. 零粉截流回复术（Reply Strategy）</h3>
+            <p style="margin-bottom:8px;">账号 &lt; 1,000 粉时自己发帖几乎零曝光，前期 80% 涨粉来自<strong>高价值评论</strong>：</p>
+            <ul>
+              <li>建一个 20 位同赛道头部博主的 X List，开启发帖提醒。</li>
+              <li>在他们发推后 <strong>15 分钟内</strong>，补充数据、实操截图或反常识视角（绝不发“写得好/学到了”水评）。</li>
+              <li>每天坚持 15–20 条高质量回复，主页置顶放清晰的产品/钩子链接。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>2. Build in Public（公开构建叙事）</h3>
+            <p style="margin-bottom:8px;">不要等完美上线再发，把<strong>过程本身</strong>变成连续剧：</p>
+            <ul>
+              <li><strong>晒真实数字</strong>：第 1 美元、$100 MRR、Google Search Console 流量爬坡曲线。</li>
+              <li><strong>晒真实踩坑</strong>：为什么上次上线惨败、改了哪行文案转化率翻倍。</li>
+              <li><strong>爆款长推公式</strong>：痛点钩子（Hook）→ 试错转折 → 可复制方法论 → 柔和引流（Soft CTA）。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>3. 多渠道联合引爆（Distribution Loop）</h3>
+            <p style="margin-bottom:8px;">单靠一条推文流量有限，头部博主采用组合拳：</p>
+            <ul>
+              <li><strong>上线日组合</strong>：X 预告倒计时 + Product Hunt 首发 + X 长推复盘同步推出。</li>
+              <li><strong>Google SEO 兜底</strong>：用免费小工具页面承接长尾搜索词，提供 24 小时被动精准流量。</li>
+              <li><strong>一鱼多吃</strong>：1 篇核心长文改写成 X 短推 + Threads 图文 + Newsletter 周刊。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">02</span>2026 极简 AI-Native 一人公司全栈工具库</h2>
+        </div>
+
+        <div class="three-col">
+          <div class="stack-card">
+            <h4>🤖 AI 编程（Vibe Coding）</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Cursor</span>
+              <span class="tool-chip">Claude Code</span>
+              <span class="tool-chip">v0 / Bolt</span>
+            </div>
+            <p class="stack-why">把 6 个月研发压缩到 3–7 天；用自然语言直接生成页面、接口与后台逻辑。</p>
+          </div>
+
+          <div class="stack-card">
+            <h4>⚡ 前端与脚手架</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Next.js</span>
+              <span class="tool-chip">Tailwind CSS</span>
+              <span class="tool-chip">shadcn/ui</span>
+              <span class="tool-chip">ShipFast</span>
+            </div>
+            <p class="stack-why">大模型训练语料最丰富的组合，AI 生成代码准确率最高、幻觉最少。</p>
+          </div>
+
+          <div class="stack-card">
+            <h4>🗄️ 数据库与边缘部署</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Supabase</span>
+              <span class="tool-chip">Vercel</span>
+              <span class="tool-chip">Cloudflare Pages</span>
+            </div>
+            <p class="stack-why">内置 Auth + Postgres + 一键部署，冷启动阶段几乎 $0 服务器成本。</p>
+          </div>
+
+          <div class="stack-card">
+            <h4>💳 全球收款与合规税务</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Stripe</span>
+              <span class="tool-chip">Paddle</span>
+              <span class="tool-chip">Lemon Squeezy</span>
+            </div>
+            <p class="stack-why">Paddle / Lemon Squeezy 作为 MoR 自动处理全球 VAT 税务，极大减轻个人合规负担。</p>
+          </div>
+
+          <div class="stack-card">
+            <h4>🔍 出海 SEO 与选词洞察</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Google Trends</span>
+              <span class="tool-chip">Ahrefs</span>
+              <span class="tool-chip">Similarweb</span>
+              <span class="tool-chip">GSC</span>
+            </div>
+            <p class="stack-why">哥飞系标配：发现上升新词、分析竞品流量来源，先看搜索量再动手做站。</p>
+          </div>
+
+          <div class="stack-card">
+            <h4>📣 邮件沉淀与社媒提效</h4>
+            <div class="stack-tools">
+              <span class="tool-chip">Beehiiv</span>
+              <span class="tool-chip">Resend</span>
+              <span class="tool-chip">Typefully</span>
+              <span class="tool-chip">Trello</span>
+            </div>
+            <p class="stack-why">Beehiiv 沉淀邮件资产，Resend 发系统通知，Trello 实现无会议异步服务交付。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 90 天一人公司从 0 到 1 可勾选实操 SOP                -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-sop">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">✓</span>90 天一人公司从 0 到 1 实操清单（可点击勾选）</h2>
+          <div class="progress-wrap">
+            <span class="progress-text" id="progressText">已完成 0 / 12</span>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <button class="reset-btn" id="resetBtn">重置</button>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">Month 1（第 1–30 天）· 选定赛道、验证需求与极速出 MVP</span>
+            <span class="pill p-indigo">验证期</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s1" />
+              <div>
+                <span class="task-title">明确自身切入模型（4 选 1）</span>
+                <p class="task-detail">想最快拿现金选「产品化服务」；懂数据/SEO 选「出海工具站」；有技术/AI 动手力选「Micro-SaaS」；擅表达选「内容 IP 漏斗」。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s2" />
+              <div>
+                <span class="task-title">用 SEO 或 X 痛点挖掘 3 个候选细分需求</span>
+                <p class="task-detail">通过 Google Trends / Ahrefs 或 X 评论区抱怨，筛选出“大厂看不上、但用户愿意掏钱解决”的具体痛点。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s3" />
+              <div>
+                <span class="task-title">用 AI 工具在 7 天内做出最小可用版本（MVP）+ 落地页</span>
+                <p class="task-detail">使用 Cursor / Claude + Next.js + Vercel 极速部署，接入 Stripe / Paddle 支付按钮，不追求代码完美。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s4" />
+              <div>
+                <span class="task-title">优化 X 个人主页并建立 20 位头部博主关注列表</span>
+                <p class="task-detail">简介写清“你在做什么 + 给谁解决什么问题”，置顶贴放产品链接或免费钩子，开始记录第一条 Build in Public 推文。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">Month 2（第 31–60 天）· 冷启动分发、1% 转化检验与拿到首单</span>
+            <span class="pill p-amber">冷启动期</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s5" />
+              <div>
+                <span class="task-title">执行 30 天「零粉回复策略」</span>
+                <p class="task-detail">每天在行业大V推文下贡献 15 条高质量观点/数据回复，持续为个人主页和产品落地页引流。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s6" />
+              <div>
+                <span class="task-title">策划一次 X 长推 + Product Hunt / Reddit 联合发布</span>
+                <p class="task-detail">用「痛点故事 + 实操演示 GIF + 限时早鸟价」引爆首波自然流量，收集第一批真实用户反馈。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s7" />
+              <div>
+                <span class="task-title">用「1% 转化红线法则」做数据复盘</span>
+                <p class="task-detail">观察访客→注册/付费转化率：若高于 1% 且出现自然付费，立刻加码；若远低于 1% 且无人问津，果断止损换题！</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s8" />
+              <div>
+                <span class="task-title">拿到第 1 笔美元收入并公开复盘</span>
+                <p class="task-detail">把从 $0 到 $1、$100 的真实路径、流量来源和踩坑整理成干货长推发到 X，触发二次传播。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">Month 3（第 61–90 天）· 资产沉淀、SEO 复利与规模放大</span>
+            <span class="pill p-sky">放大期</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s9" />
+              <div>
+                <span class="task-title">搭建自有邮件列表（Newsletter）与免费工具引流页</span>
+                <p class="task-detail">把社媒流量沉淀进 Beehiiv，同时围绕核心产品布局 10+ 篇长尾 SEO 页面，建立睡后被动流量。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s10" />
+              <div>
+                <span class="task-title">深度访谈前 10–30 位付费用户并迭代核心功能</span>
+                <p class="task-detail">只做付费用户反复提出的高频需求，砍掉花哨但没人用的功能。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s11" />
+              <div>
+                <span class="task-title">优化定价结构（尝试涨价或增加团队/订阅档位）</span>
+                <p class="task-detail">测试更高客单价或年度套餐，把单次买断用户转化为长期复购/推荐口碑。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-cb" data-id="s12" />
+              <div>
+                <span class="task-title">将可复用模块沉淀为矩阵或“卖铲子”副产品</span>
+                <p class="task-detail">复用同一套代码底座、SEO 选词系统与 X 粉丝盘，低成本孵化第 2 个现金流产品。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      X 一人公司变现知识库 · 整理自海内外头部独立开发者公开复盘与行业实操方法论（GitHub Pages 同步托管）。
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Tab switching
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = {
+        creators: document.getElementById('panel-creators'),
+        models: document.getElementById('panel-models'),
+        growth: document.getElementById('panel-growth'),
+        sop: document.getElementById('panel-sop')
+      };
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === target));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Creator category filter
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const creatorCards = Array.from(document.querySelectorAll('.creator-card'));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          creatorCards.forEach((card) => {
+            const match = cat === 'all' || card.dataset.cat === cat;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Checklist persistence
+      const KEY = 'x_solopreneur_sop_v1';
+      const boxes = Array.from(document.querySelectorAll('.task-cb'));
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+      }
+      function save(data) {
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+      }
+
+      function render() {
+        let done = 0;
+        boxes.forEach((b) => {
+          const item = b.closest('.task-item');
+          if (b.checked) { done++; item.classList.add('done'); }
+          else { item.classList.remove('done'); }
+        });
+        const pct = Math.round((done / boxes.length) * 100);
+        progressText.textContent = `已完成 ${done} / ${boxes.length}`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      const state = load();
+      boxes.forEach((b) => {
+        if (state[b.dataset.id]) b.checked = true;
+        b.addEventListener('change', () => {
+          const cur = load();
+          cur[b.dataset.id] = b.checked;
+          save(cur);
+          render();
+        });
+        b.closest('.task-item').addEventListener('click', (e) => {
+          if (e.target !== b) {
+            b.checked = !b.checked;
+            b.dispatchEvent(new Event('change'));
+          }
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        boxes.forEach((b) => (b.checked = false));
+        save({});
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
