@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 晨刊 · Fieldnotes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182c29;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1060px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:2px solid}strong{font:bold 26px Georgia;letter-spacing:-1px}strong:before{content:"◒";margin-right:9px;color:#db5b34}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{background:none;border:1px solid #c7cfca;border-radius:8px;padding:8px 14px}button:hover,button.active,.go{background:#114d40;color:white;border-color:#114d40}a{text-underline-offset:4px}header a,small,footer{font-size:14px;color:#526760}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-2px;line-height:1.15;margin:0}.mast{margin:38px 0 28px}.hero{background:#103f37;color:#fff;padding:clamp(22px,4vw,46px);border-radius:16px;position:relative;overflow:hidden;isolation:isolate}.hero:after{content:"";position:absolute;right:-115px;top:-45px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 56%,transparent 0 9px,#92e1b955 10px 11px);transform:rotate(-27deg) scaleX(.82);z-index:-1}.hero h2{max-width:660px;font-size:clamp(26px,4vw,39px);line-height:1.35;margin:15px 0}.hero p{max-width:610px;color:#e2f0e8}.hero b{color:#dafa95;font-size:14px}.hero button{background:#dcf6a3;color:#15382e;border:0;font-weight:bold;margin-top:10px}nav{justify-content:flex-start;margin:28px 0 10px;gap:6px}nav button{border-color:transparent;font-size:15px}article{border-top:1px solid #ccd4cd;padding:24px 0;scroll-margin:14px}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:140px 1fr 38px;gap:18px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:24px;text-align:center}details[open] summary:after{content:"−"}em{font:600 14px/2 system-ui;color:#16725a}h3{margin:3px 0;font-size:22px;line-height:1.5}p{margin:10px 0;color:#425752}.body{margin:18px 5% 0 158px}.step{display:grid;grid-template-columns:86px 1fr;margin:14px 0}.sample{background:#e9efe8;padding:18px;border-radius:10px;margin:20px 0;overflow-wrap:anywhere}.sample p{color:#173a32}.row a{font-size:14px}footer{border-top:1px solid;padding:22px 0 55px}select{max-width:100%}@media(max-width:780px){.hero:after{opacity:.22}summary{grid-template-columns:1fr 30px;gap:2px}summary em{grid-column:1/-1}h3{font-size:20px}.body{margin:10px 0}.step{display:block}.step b{display:block}nav button{padding:7px 9px}header{padding:16px 0}.mast{margin:24px 0}strong{font-size:23px}}
+</style>
+<main><header><strong>Fieldnotes</strong><a href="../">一人公司知识库 ↗</a></header>
+<div class="row mast"><h1>AI 晨刊</h1><select id="issue" aria-label="选择刊期"></select></div>
+<section class="hero"><b>本期行动　 /　 先做这一件</b><h2></h2><p></p><button id="start">查看执行步骤　↘</button></section>
+<nav aria-label="内容分类"></nav><section id="list"></section>
+<footer>每日 09:00 北京时间计划更新 · 以刊期为准<br>服务方案为编辑建议，试报价及目标均待市场验证。<a href="#">返回顶部 ↑</a></footer></main>
+<script type="application/json" id="issues">[
+  {
+    "date": "2026-12-17",
+    "items": [
+      [
+        "变现实战",
+        "把一张工时流水，做成客户愿意付费的月报",
+        "服务实验 · 模拟案例",
+        "客户月底最想知道两件事：每个项目花了多少人天，数字能否跟原表对上。用一个小订单验证是否有人愿意付费。",
+        "找 3 位小型外包团队负责人，优先问熟人或在接单平台回应明确的报表需求。",
+        "15 分钟做模拟样例，15 分钟准备报价，15 分钟发出 3 次定向询问。约定一张表、千行以内、一次修改。",
+        "基础单试报 ¥199，平台担保后开工。交付可筛选的 Excel 和差异清单，按客户确认的每日小时数换算。模拟样例 328 小时 ÷ 8 = 41 人天。",
+        "逐月和总计都要对平，验收后确认收款。24 小时争取拿到 1 份脱敏样表。无人回应就改用前后对比图。成交后询问下月是否复用。",
+        "你好，你们月底还需要手工按人、项目汇总工时吗？可以发我脱敏表头和 5 行示例，我先确认口径。单表基础版 199 元，含人天月报、总数核对和一次修改。",
+        "https://nick-lulu.github.io/x-solopreneur-playbook/",
+        "参考手册"
+      ],
+      [
+        "Codex",
+        "用一条验收目标，试跑 Codex CLI 0.178.0",
+        "官方日志 · 12 月 15 日",
+        "支持的对话可先单独输入 /goal，再提交任务。适合把报表的通过条件提前写清，减少来回改数字的时间。",
+        "为每月重复核对工时的项目经理做一次交付前测试。",
+        "先检查 codex --version。在支持的会话单独发送 /goal，再粘贴下方任务。用虚构数据测试重复和缺失两种情况。",
+        "用 20 分钟交付一份异常清单。可包含在基础报表订单内，另行定制前先确认规则和工时。",
+        "检查 8+8+4=20 小时，重复行须提示并保留，空项目单列。若误删数据就修正规则重跑。把通过的用例留给下月。",
+        "请核对以下三行：甲、项目A、8小时；甲、项目A、8小时；乙、项目空白、4小时。按8小时一天汇总。保留重复记录并标注，列出空项目，核对总数并说明是否可以交付。",
+        "https://learn.chatgpt.com/docs/changelog",
+        "官方日志"
+      ],
+      [
+        "AI 动态",
+        "把多语种产品页审校做成一份对照稿",
+        "OpenAI · 产品公告",
+        "OpenAI 公布 GPT-6.3 Astra 在 ChatGPT 和 Codex 分批推出。可以用同一份样稿对比改稿质量，重点检查数字、单位和承诺。",
+        "从跨境卖家社群的公开需求中找 2 个有中韩双语商品页的商家。",
+        "用 30 分钟试做一个 SKU 的标题和三条卖点，保留原文、修改稿和修改理由。人工核查规格。",
+        "试报 ¥99／SKU，先确认字数、术语和一次修改范围，平台担保后交付双语对照稿。预算另计平台费和工具费用。",
+        "逐项核对数字与单位，客户确认后结算。若两次询问均无回复，换成具体错译示例。首单通过后再谈批量。",
+        "안녕하세요. 상품 한 개의 중국어·한국어 제목과 핵심 설명 세 가지를 비교해 드립니다. 규격과 수량을 확인하고 수정 이유도 정리합니다. 샘플 한 건을 먼저 검토해 보실까요?",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "产品公告"
+      ],
+      [
+        "人物观点",
+        "Alexandr Wang 提醒，自动化越快，谁来复核？",
+        "X 长文回看 · 11 月 22 日",
+        "Wang 认为领域知识和反馈会影响 AI 落地速度，并担忧监督能力追不上研发进展。这里把他的观点延伸为一项团队流程检查。",
+        "找一个正在自动生成周报的团队，询问最近一次数字出错时如何定位来源。",
+        "花 30 分钟抽查 3 个指标，分别记录来源、时间、计算口径、复核人。模拟一次数据过期。",
+        "先展示一个模拟检查项，试报 ¥299 做一次小范围核对。确认范围并通过平台下单后交付三项核对表。",
+        "三项都能追溯，过期数据被识别，客户复核后结算。如客户只需要模板就缩小范围。下周复查同一批指标。",
+        "你们周报里哪三个数字最常被追问？我可以把每个数字的来源、版本、计算方式和复核人做成一页，现场演示一次如何发现旧数据。",
+        "https://www.techtwitter.com/articles/superintelligence-is-arriving-2124636606959345776",
+        "英文转载",
+        "https://x.com/alexandr_wang/status/2124636606959345776"
+      ]
+    ]
+  }
+]</script>
+<script>
+const $=s=>document.querySelector(s), issues=JSON.parse($('#issues').textContent);
+const select=$('#issue'), list=$('#list');
+function el(parent,tag,txt,cls){
+ const n=document.createElement(tag); n.textContent=txt||'';if(cls)n.className=cls;parent.append(n);return n
+}
+function button(parent,label,fn){const b=el(parent,'button',label);b.onclick=fn;return b}
+function link(parent,url,label){if(!/^https:\/\//.test(url))return;const a=el(parent,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+function render(filter='全部'){
+ const items=issues[select.selectedIndex].items;
+ $('.hero h2').textContent=items[0][1];$('.hero p').textContent=items[0][3];
+ $('nav').replaceChildren();list.replaceChildren();
+ for(const cat of new Set(['全部',...items.map(i=>i[0])])){
+ const b=button($('nav'),cat,()=>render(cat)); b.classList.toggle('active',filter===cat);b.setAttribute('aria-pressed',filter===cat)}
+ items.forEach(([cat,title,meta,desc,who,doit,price,check,msg,url,label,x],i)=>{
+ if(filter!=='全部'&&filter!==cat)return;
+ const article=el(list,'article'),detail=el(article,'details'),s=el(detail,'summary');
+ el(s,'em',cat);const intro=el(s,'div');el(intro,'small',meta);el(intro,'h3',title);el(intro,'p',desc);
+ const body=el(detail,'div',null,'body');
+ [who,doit,price,check].forEach((v,k)=>{const row=el(body,'div',null,'step');el(row,'b',['客户与入口','执行步骤','报价交付','验收复盘'][k]);el(row,'span',v)});
+ const sample=el(body,'div',null,'sample');el(sample,'b',cat==='Codex'?'试用指令':'联系话术');const copy=el(sample,'p',msg);
+ const btn=button(sample,'复制文本',async()=>{try{await navigator.clipboard.writeText(msg);btn.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(copy);getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='请手动复制'}});
+ const refs=el(body,'div',null,'row');link(refs,url,label);if(x)link(refs,x,'X 原帖');
+ button(refs,'分享此条',async e=>{const target=location.href.split('#')[0]+'#'+select.value+'-'+i;try{await navigator.clipboard.writeText(target);e.target.textContent='已复制链接'}catch{prompt('复制链接',target)}})
+ })
+}
+issues.forEach(({date})=>el(select,'option',date).value=date);
+function openItem(i){render();const d=list.querySelectorAll('details')[i];if(d){d.open=true;d.parentNode.scrollIntoView()}}
+function route(){const match=location.hash.match(/^#([0-9-]+)-(\d+)$/);if(match&&issues.some(t=>t.date===match[1])){select.value=match[1];openItem(+match[2])}else render()}
+select.onchange=()=>{history.replaceState(null,'',location.pathname);render()};$('#start').onclick=()=>openItem(0);window.onhashchange=route;route()
+</script></html>
