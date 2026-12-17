@@ -1,94 +1,41 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 晨刊 · Fieldnotes</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晨报 · Fieldnotes</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182c29;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1060px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:2px solid}strong{font:bold 26px Georgia;letter-spacing:-1px}strong:before{content:"◒";margin-right:9px;color:#db5b34}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{background:none;border:1px solid #c7cfca;border-radius:8px;padding:8px 14px}button:hover,button.active,.go{background:#114d40;color:white;border-color:#114d40}a{text-underline-offset:4px}header a,small,footer{font-size:14px;color:#526760}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-2px;line-height:1.15;margin:0}.mast{margin:38px 0 28px}.hero{background:#103f37;color:#fff;padding:clamp(22px,4vw,46px);border-radius:16px;position:relative;overflow:hidden;isolation:isolate}.hero:after{content:"";position:absolute;right:-115px;top:-45px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 56%,transparent 0 9px,#92e1b955 10px 11px);transform:rotate(-27deg) scaleX(.82);z-index:-1}.hero h2{max-width:660px;font-size:clamp(26px,4vw,39px);line-height:1.35;margin:15px 0}.hero p{max-width:610px;color:#e2f0e8}.hero b{color:#dafa95;font-size:14px}.hero button{background:#dcf6a3;color:#15382e;border:0;font-weight:bold;margin-top:10px}nav{justify-content:flex-start;margin:28px 0 10px;gap:6px}nav button{border-color:transparent;font-size:15px}article{border-top:1px solid #ccd4cd;padding:24px 0;scroll-margin:14px}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:140px 1fr 38px;gap:18px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:24px;text-align:center}details[open] summary:after{content:"−"}em{font:600 14px/2 system-ui;color:#16725a}h3{margin:3px 0;font-size:22px;line-height:1.5}p{margin:10px 0;color:#425752}.body{margin:18px 5% 0 158px}.step{display:grid;grid-template-columns:86px 1fr;margin:14px 0}.sample{background:#e9efe8;padding:18px;border-radius:10px;margin:20px 0;overflow-wrap:anywhere}.sample p{color:#173a32}.row a{font-size:14px}footer{border-top:1px solid;padding:22px 0 55px}select{max-width:100%}@media(max-width:780px){.hero:after{opacity:.22}summary{grid-template-columns:1fr 30px;gap:2px}summary em{grid-column:1/-1}h3{font-size:20px}.body{margin:10px 0}.step{display:block}.step b{display:block}nav button{padding:7px 9px}header{padding:16px 0}.mast{margin:24px 0}strong{font-size:23px}}
-</style>
+[hidden]{display:none!important}</style>
 <main><header><strong>Fieldnotes</strong><a href="../">一人公司知识库 ↗</a></header>
-<div class="row mast"><h1>AI 晨刊</h1><select id="issue" aria-label="选择刊期"></select></div>
-<section class="hero"><b>本期行动　 /　 先做这一件</b><h2></h2><p></p><button id="start">查看执行步骤　↘</button></section>
+<div class="row mast"><h1>晨报</h1><select id="issue" aria-label="选择刊期"></select></div>
+<section class="hero"><b>今日选读</b><h2></h2><p></p><button id="start">查看详情　↘</button></section>
 <nav aria-label="内容分类"></nav><section id="list"></section>
-<footer>每日 09:00 北京时间计划更新 · 以刊期为准<br>服务方案为编辑建议，试报价及目标均待市场验证。<a href="#">返回顶部 ↑</a></footer></main>
+<footer>每日 09:00 北京时间计划更新 · 以刊期为准<br><a href="#">返回顶部 ↑</a></footer></main>
 <script type="application/json" id="issues">[
   {
     "date": "2026-12-17",
     "items": [
       [
-        "变现实战",
-        "韩语客服听懂了改口吗？先试 5 条订单对话",
-        "12 月 17 日 · 编辑试单方案，需求待验证",
-        "Fish Audio 的演示把抢话、停顿和纠正分开测试。把它用到订单客服，检查客户改口后系统最终记录的数量。X 原帖访问受限，依据厂商文章设计。",
-        "从 Tech Twitter 的新品中找有韩语演示的语音团队，或在 LinkedIn 搜索 한국어 AI 상담。选 3 家有公开商务入口的团队。",
-        "10 分钟写模拟对话，15 分钟在允许试用的演示中测试，10 分钟做一页对照表，10 分钟逐一联系。无免费演示时只展示测试设计。",
-        "试报 ¥199，限一个韩语流程、5 例、一次复测。确认范围和验收后平台担保下单，交付中韩对照表。预计 60–90 分钟，使用免费演示或客户测试环境，平台费另计。",
-        "每例列输入、预期、实际、差异及复测结果，客户验收后结算。目标 3 次联系换 1 次有效回复。24 小时无回应就把开头换成实际演示片段。成交后询问版本更新复测。",
-        "안녕하세요. 한국어 주문 상담에서 고객이 “두 개요, 아니, 세 개로 바꿔 주세요”라고 정정하면 최종 수량이 3개로 반영되는지 확인하는 테스트를 제안드립니다. 예시 한 건을 보내드려도 될까요?",
-        "https://fish.audio/blog/fish-audio-realtime1-mini/",
-        "用例设计依据"
+        "接单",
+        "Cekura 招 3 人用韩语打测试电话，时薪 20 美元",
+        "12 月 17 日查阅 · Upwork 上周刊登",
+        "这份兼职只安排几小时。雇主当时希望一两天内开工，已有 20 到 50 份申请。现在是否还缺人，没能核实。我的建议是别为这条旧帖单独花钱买投递点数。",
+        "全球远程，韩语流利即可，还要能用英语沟通。雇主提供情境，你按要求和电话机器人对话。",
+        "申请只要求约 30 秒的韩语录音，介绍所在城市。已有录音可以复用，不必专门做一套测试报告。",
+        "20 美元是招聘标价。即使能排到 3 小时，税费前也只有 60 美元，具体工时没有保证。",
+        "更值得留意的是下一批招募。在 Upwork 搜 Korean voice agent testing，按最新发布排序，先看工作地点和开工日期。",
+        "Hi, I speak Korean and English and can make test calls from a quiet room. Are you still booking Korean speakers this week? If so, how many paid hours do you expect per tester?",
+        "https://www.upwork.com/freelance-jobs/apply/Korean-speakers-for-short-voice-test-calls-start-today_~022130360865494907634/",
+        "Upwork 招聘帖（据检索快照整理）"
       ],
       [
         "Codex",
-        "CLI 预览版更新，先确认自己使用的版本",
-        "12 月 17 日 · GitHub 预发布",
-        "GitHub 列出 0.179.0-alpha.5.1，未附具体功能说明。12 月 15 日官方日志列出 CLI 0.178.0，在支持的会话可单独输入 /goal。",
-        "使用 CLI 的开发者和测试人员。",
-        "先执行 codex --version。支持 /goal 时单独发送，再粘贴下面的用例指令。",
-        "花 10 分钟准备一份可重复使用的测试表，作为质检订单的准备工作。",
-        "检查表中预期和实测分列，未运行时不填写通过。升级后用同一组案例复测。",
-        "生成 5 条虚构韩语订单客服对话，分别覆盖改口、插话、停顿、取消、重复确认。用中韩双语列出预期结果，实际结果统一标待测。",
-        "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.1",
-        "GitHub 预发布"
-      ],
-      [
-        "AI 动态",
-        "Fish Audio 开源 Realtime1-Mini，关注谁在说话",
-        "12 月 14 日 · 厂商发布回看",
-        "CEO Rissa Cao 等人介绍了语音系统如何区分附和、插话和继续说话。厂商多语言结果不能替代特定韩语业务的测试。",
-        "有语音客服演示的产品团队。",
-        "用相同句子录两遍，一遍中途停顿，一遍直接说完。对比是否过早回复。",
-        "10 分钟制作一张轮次对照表，用作试单样例。",
-        "记录第一次抢话时间及最终数量，无法复现时标明测试条件。",
-        "두 개 주문할게요… 잠시만요, 세 개로 바꿔 주세요.｜预期：最终 3 件，确认前不下单。",
-        "https://fish.audio/blog/fish-audio-realtime1-mini/",
-        "厂商技术文章"
-      ],
-      [
-        "AI 动态",
-        "Perplexity 发布 Guardian 1 Decider，用于筛查日志",
-        "12 月 16 日 · 官方公告",
-        "厂商称可筛查日志和智能体会话，公布的基准成绩来自自家测试。使用团队还需要估算人工复核量。",
-        "维护 AI 客服的运营负责人。",
-        "用 10 个虚构会话标注哪些应转人工，再对照系统结果。",
-        "15 分钟输出误报与漏报两列，供内部评估。",
-        "分别数误报和漏报，对高影响漏报安排复核。",
-        "将模拟会话按预期转人工、实际转人工、差异原因整理，缺失值标待核实。",
-        "https://community.perplexity.ai/t/today-were-releasing-guardian-1-decider-a-decision-model-for-security-detection/7072",
-        "官方公告"
-      ],
-      [
-        "AI 动态",
-        "Google 发布 Gemini Titanium，使用前先查准入",
-        "12 月 16 日 · Google 官方",
-        "Google 通过 Fairwind Beacon 向获批合作方提供该防御模型。具体接入条件会影响项目排期。",
-        "正在评估安全工具的项目负责人。",
-        "核对官方准入范围、现有资格及申请负责人。",
-        "10 分钟整理一页可用性清单，暂不计入对客报价。",
-        "拿到授权及试用证据再排试点，未确认时列出备选流程。",
-        "请逐项记录工具、授权依据、负责人、可试用日期。未确认的字段保持待定。",
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-        "Google 公告"
-      ],
-      [
-        "人物观点",
-        "Hiten Shah 建议用半天验证一个想法",
-        "12 月 14 日 · Tech Twitter 转载，X 原帖未能直读",
-        "作者提出三小时动手实验。应用到服务接单，先做一条可展示的样例，再依据反馈决定是否继续。",
-        "独立开发者及服务提供者。",
-        "把实验缩到一个订单改口场景，展示预期值和待测项。",
-        "先用 10 分钟整理一张样卡，完整测试另行约定。",
-        "区分询问、同意看样、付费三步。没有付款记录就保留为假设。",
-        "如果只能看一个案例，您更关注数量改口还是地址修改？",
-        "https://www.techtwitter.com/articles/what-can-you-build-with-ai-in-one-afternoon-2132539916886409616",
-        "文章转载",
-        "https://x.com/hnshah/status/2132539916886409616"
+        "Codex 命令行能查本月花费了",
+        "12 月 15 日 · OpenAI 更新日志 · CLI 0.178.0",
+        "输入 /status 就能看本月用了多少钱。支持这项功能的服务商和网关还会在花费达到限额的 70% 和 85% 时提醒你。",
+        "如果你按用量付费，跑长任务前看一眼剩余额度就有用。只用订阅套餐的读者，别把这个数字当作剩余消息次数。",
+        "",
+        "",
+        "",
+        "/status",
+        "https://learn.chatgpt.com/docs/changelog",
+        "OpenAI 更新日志"
       ]
     ]
   }
@@ -103,6 +50,7 @@ function button(parent,label,fn){const b=el(parent,'button',label);b.onclick=fn;
 function link(parent,url,label){if(!/^https:\/\//.test(url))return;const a=el(parent,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
 function render(filter='全部'){
  const items=issues[select.selectedIndex].items;
+ $('.hero').hidden=filter!=='全部';$('nav').hidden=items.length<3;
  $('.hero h2').textContent=items[0][1];$('.hero p').textContent=items[0][3];
  $('nav').replaceChildren();list.replaceChildren();
  for(const cat of new Set(['全部',...items.map(i=>i[0])])){
@@ -110,17 +58,17 @@ function render(filter='全部'){
  items.forEach(([cat,title,meta,desc,who,doit,price,check,msg,url,label,x],i)=>{
  if(filter!=='全部'&&filter!==cat)return;
  const article=el(list,'article'),detail=el(article,'details'),s=el(detail,'summary');
- el(s,'em',cat);const intro=el(s,'div');el(intro,'small',meta);el(intro,'h3',title);el(intro,'p',desc);
+ if(!i&&filter==='全部')article.hidden=true;el(s,'em',cat);const intro=el(s,'div');el(intro,'small',meta);el(intro,'h3',title);el(intro,'p',desc);
  const body=el(detail,'div',null,'body');
- [who,doit,price,check].forEach((v,k)=>{const row=el(body,'div',null,'step');el(row,'b',['客户与入口','执行步骤','报价交付','验收复盘'][k]);el(row,'span',v)});
- const sample=el(body,'div',null,'sample');el(sample,'b',cat==='Codex'?'试用指令':'联系话术');const copy=el(sample,'p',msg);
+ [who,doit,price,check].forEach((v,k)=>{if(!v)return;const row=el(body,'div',null,'step');el(row,'b',(cat==='接单'?['工作内容','申请材料','收入估算','找新帖']:['适用范围','用法','费用','限制'])[k]);el(row,'span',v)});
+ if(msg){const sample=el(body,'div',null,'sample');el(sample,'b',cat==='Codex'?'命令':'询问档期（英文）');const copy=el(sample,'p',msg);
  const btn=button(sample,'复制文本',async()=>{try{await navigator.clipboard.writeText(msg);btn.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(copy);getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='请手动复制'}});
- const refs=el(body,'div',null,'row');link(refs,url,label);if(x)link(refs,x,'X 原帖');
+ }const refs=el(body,'div',null,'row');link(refs,url,label);if(x)link(refs,x,'X 原帖');
  button(refs,'分享此条',async e=>{const target=location.href.split('#')[0]+'#'+select.value+'-'+i;try{await navigator.clipboard.writeText(target);e.target.textContent='已复制链接'}catch{prompt('复制链接',target)}})
  })
 }
 issues.forEach(({date})=>el(select,'option',date).value=date);
-function openItem(i){render();const d=list.querySelectorAll('details')[i];if(d){d.open=true;d.parentNode.scrollIntoView()}}
+function openItem(i){render();const d=list.querySelectorAll('details')[i];if(d){if(!i){$('.hero').hidden=true;d.parentNode.hidden=false}d.open=true;d.parentNode.scrollIntoView()}}
 function route(){const match=location.hash.match(/^#([0-9-]+)-(\d+)$/);if(match&&issues.some(t=>t.date===match[1])){select.value=match[1];openItem(+match[2])}else render()}
 select.onchange=()=>{history.replaceState(null,'',location.pathname);render()};$('#start').onclick=()=>openItem(0);window.onhashchange=route;route()
 </script></html>
