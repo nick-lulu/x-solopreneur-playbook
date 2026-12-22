@@ -1,13 +1,255 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晨报 · Fieldnotes</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182c29;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1060px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:2px solid}strong{font:bold 26px Georgia;letter-spacing:-1px}strong:before{content:"◒";margin-right:9px;color:#db5b34}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{background:none;border:1px solid #c7cfca;border-radius:8px;padding:8px 14px}button:hover,button.active,.go{background:#114d40;color:white;border-color:#114d40}a{text-underline-offset:4px}header a,small,footer{font-size:14px;color:#526760}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-2px;line-height:1.15;margin:0}.mast{margin:38px 0 28px}.hero{background:#103f37;color:#fff;padding:clamp(22px,4vw,46px);border-radius:16px;position:relative;overflow:hidden;isolation:isolate}.hero:after{content:"";position:absolute;right:-115px;top:-45px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 56%,transparent 0 9px,#92e1b955 10px 11px);transform:rotate(-27deg) scaleX(.82);z-index:-1}.hero h2{max-width:660px;font-size:clamp(26px,4vw,39px);line-height:1.35;margin:15px 0}.hero p{max-width:610px;color:#e2f0e8}.hero b{color:#dafa95;font-size:14px}.hero button{background:#dcf6a3;color:#15382e;border:0;font-weight:bold;margin-top:10px}nav{justify-content:flex-start;margin:28px 0 10px;gap:6px}nav button{border-color:transparent;font-size:15px}article{border-top:1px solid #ccd4cd;padding:24px 0;scroll-margin:14px}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:140px 1fr 38px;gap:18px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:24px;text-align:center}details[open] summary:after{content:"−"}em{font:600 14px/2 system-ui;color:#16725a}h3{margin:3px 0;font-size:22px;line-height:1.5}p{margin:10px 0;color:#425752}.body{margin:18px 5% 0 158px}.step{display:grid;grid-template-columns:86px 1fr;margin:14px 0}.sample{background:#e9efe8;padding:18px;border-radius:10px;margin:20px 0;overflow-wrap:anywhere}.sample p{color:#173a32}.row a{font-size:14px}footer{border-top:1px solid;padding:22px 0 55px}select{max-width:100%}@media(max-width:780px){.hero:after{opacity:.22}summary{grid-template-columns:1fr 30px;gap:2px}summary em{grid-column:1/-1}h3{font-size:20px}.body{margin:10px 0}.step{display:block}.step b{display:block}nav button{padding:7px 9px}header{padding:16px 0}.mast{margin:24px 0}strong{font-size:23px}}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}.ranking{background:#e8f0e8;padding:22px;margin:24px 0;border-radius:12px}.ranking h2{margin:0}summary>div,.body{min-width:0;overflow-wrap:anywhere}nav button:last-child{border-color:#16725a}</style>
 <main><header><strong>Fieldnotes</strong><a href="../">一人公司知识库 ↗</a></header>
 <div class="row mast"><h1>晨报</h1><select id="issue" aria-label="选择刊期"></select></div>
 <section class="hero"><b>今日选读</b><h2></h2><p></p><button id="start">展开全文　↘</button></section>
 <nav aria-label="内容分类"></nav><section id="list"></section>
 <footer>X 原帖访问受限时，注明作者官网或转载来源。营收自述和报价示例均不代表实际利润。<br>每日 09:00 北京时间计划更新 · 以刊期为准<br><a href="#">返回顶部 ↑</a></footer></main>
 <script type="application/json" id="issues">[
+  {
+    "date": "2026-12-22",
+    "items": [
+      [
+        "AI 动态",
+        "Claude 发布 Opus 5.6 和 Sonnet 5.6，部分付费用户假期额度最高翻倍",
+        "12 月 21 日 · Anthropic",
+        "12 月 21 日至 1 月 3 日，符合条件的付费套餐使用上限最高提高至原来的两倍。Opus 5.6 的价格与上一代相同。",
+        "实际额度以账户显示为准。",
+        "可以拿同一张表格截图测试新旧模型识别合并单元格的准确率。",
+        "",
+        "厂商称视觉和编程能力有进步，未独立实测。",
+        "",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "官方公告"
+      ],
+      [
+        "AI 动态",
+        "Replit 用两套系统同时算账，检查每笔扣款是否分对了",
+        "12 月 21 日 · Replit 工程团队",
+        "两次调用各花 10 美分，套餐只剩 15 美分。哪次调用用了充值余额里的 5 美分？总额相同，分摊仍可能出错。",
+        "团队让 AI 辅助验证额度分配规则，并在切换前用相同数据对照新旧系统。",
+        "",
+        "",
+        "团队称同期月度账单工单减少 45%，期间也改用预付费，无法单独归因于 AI。",
+        "",
+        "https://frontier.replit.com/rebuilding-replit-billing/",
+        "工程团队原文",
+        "https://x.com/Replit/status/2135058833114599706"
+      ],
+      [
+        "AI 动态",
+        "Codex 命令行的最新测试版为 0.180.0-alpha.19",
+        "12 月 22 日北京时间 · GitHub",
+        "正式版更新日志仍停在 12 月 17 日的 0.179.0。没有查到值得日常用户切换测试版的新功能说明。",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
+        "预发布记录"
+      ],
+      [
+        "X 博主谈赚钱",
+        "Ramp 在客户订完酒店后继续查价",
+        "12 月 16 日 · Eric Glyman @eglyman · 公开转载",
+        "Ramp 创始人介绍，企业客户订完酒店后，系统会继续查同一房型的价格，降价时帮客户重新预订。",
+        "这项服务面向需要管理差旅成本的企业。",
+        "做一次性服务时也可以问，交付后哪项信息会变化，变化后谁愿意付费跟进？",
+        "",
+        "未披露该功能单独带来的收入。X 原帖访问受限。",
+        "",
+        "https://www.techtwitter.com/articles/ramp-at-78-billion-the-company-of-tomorrow-2133205388413558896",
+        "Tech Twitter 转载",
+        "https://x.com/eglyman/status/2133205388413558896"
+      ],
+      [
+        "X 博主谈赚钱",
+        "Cognition 宣布收购 Zellic 和 V12，把软件安全服务纳入业务",
+        "12 月 16 日 · Scott Wu @scottwu46 · 公开转载",
+        "Scott Wu 介绍，Cognition 的两位早期工程师来自 Zellic。此次收购计划把安全研究团队与自动化工具一起引入。",
+        "面向需要持续维护软件的企业。",
+        "对小团队的启发是，客户要求的专业服务超出自身能力时，先找合适的合作伙伴并约定各自的交付范围。",
+        "",
+        "这是收购公告，未据此推算收入。X 原帖访问受限。",
+        "",
+        "https://www.techtwitter.com/articles/cognition-is-acquiring-zellic-and-v12-2133269449092563067",
+        "Tech Twitter 转载",
+        "https://x.com/scottwu46/status/2133269449092563067"
+      ],
+      [
+        "变现方法与实操",
+        "用一笔总额相同、订单号却对错的退款，演示对账服务",
+        "12 月 22 日 · 45 分钟试单练习",
+        "虚构样例中 A 单应退 80 元、B 单应退 20 元，实际分别退了 20 元和 80 元。合计都是 100 元，但两位顾客各差 60 元。",
+        "10 分钟在小红书或 Naver 搜“跨境退款对账”“환불 정산”，找 3 家公开提过核对困难的商家。",
+        "20 分钟制作中韩双语对照截图，列出订单号、应退、实退和差额。10 分钟写询问信，5 分钟记录回复。",
+        "试报价 199 元，限两份脱敏表、100 行、一次修订。确认范围后通过平台托管，验收后收款。",
+        "目标是一次愿意提供脱敏字段名的回复。48 小时无回应，换成问卖家是否遇到过分次退款。",
+        "我做了一个总额对得上、逐单却有差异的退款样例，方便发给您看吗？ / 환불 총액은 맞지만 주문별 금액이 다른 사례를 표로 정리했습니다. 보내드려도 될까요?",
+        "https://frontier.replit.com/rebuilding-replit-billing/",
+        "对账思路来源"
+      ],
+      [
+        "变现方法与实操",
+        "试单前约定三种结果，减少返工",
+        "12 月 22 日 · 验收示例",
+        "正常退款、分次退款、找不到订单号，各放一条虚构记录。客户能看懂这三种结果，再处理正式数据。",
+        "适合第一次合作的卖家。",
+        "同一订单的多笔退款先合计，缺少订单号的记录单列。",
+        "",
+        "原始行号要能追溯，缺失信息交给商家判断。",
+        "",
+        "https://frontier.replit.com/rebuilding-replit-billing/",
+        "验证方法参考"
+      ],
+      [
+        "变现方法与实操",
+        "给客户保留一张下次结算要复查的清单",
+        "12 月 22 日 · 复购练习",
+        "记录尚未到账的退款、预计到账日期和下次核对时间。只有客户确实需要持续追踪，才讨论第二次服务。",
+        "面向跨结算周期退款的商家。",
+        "下次核对时只列已解决、新出现和仍待确认三类。",
+        "复查范围和费用另行确认。",
+        "不默认续费，不代客户操作退款。",
+        "",
+        "https://www.techtwitter.com/articles/ramp-at-78-billion-the-company-of-tomorrow-2133205388413558896",
+        "后续服务案例"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "01  cinetic · 用代码制作产品演示短片",
+        "12 月 22 日 · 创业工具 · 今日新增 1,926 星",
+        "把一个产品卖点做成短片，适合发布新功能。",
+        "Leonxlnx/cinetic",
+        "用虚构订单演示发现错账前后的变化。",
+        "需要编程助手和渲染环境。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/Leonxlnx/cinetic",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "02  GNM · 生成可调节的三维头部模型",
+        "12 月 22 日 · 其他工具 · 今日新增 1,839 星",
+        "适合研究三维人脸建模和视觉应用的开发者。",
+        "google/GNM",
+        "先读 GNM Head 的示例和数据要求。",
+        "技术门槛高，使用模型前核对授权。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/google/GNM",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "03  VoiceStudio · 在本机转写录音、制作配音",
+        "12 月 22 日 · 创业工具 · 今日新增 1,640 星",
+        "可用自录的韩语产品介绍做字幕初稿。",
+        "debpalash/VoiceStudio",
+        "先检查 30 秒录音中的数字和人名。",
+        "本地性能取决于设备和模型，需取得声音使用许可。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/debpalash/VoiceStudio",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "04  anarlog · 把会议笔记保存在本地",
+        "12 月 22 日 · 工作 AI · 今日新增 793 星",
+        "适合把会议内容整理成决定、负责人和截止日期。",
+        "fastrepl/anarlog",
+        "用模拟会议核对行动项。",
+        "自带模型密钥可能产生费用，先确认数据去向。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/fastrepl/anarlog",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "05  agentic-awesome-skills · 给 Codex 等助手查找现成技能",
+        "12 月 22 日 · 工作 AI · 今日新增 753 星",
+        "可检索三千多项技能，按任务选择需要的步骤。",
+        "sickn33/agentic-awesome-skills",
+        "只选一项阅读执行计划。",
+        "先检查脚本和权限，再处理工作文件。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/sickn33/agentic-awesome-skills",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "06  ECC · 整理编程助手的规则和工作流程",
+        "12 月 22 日 · 工作 AI · 今日新增 616 星",
+        "适合把代码检查和测试要求固定下来。",
+        "affaan-m/ECC",
+        "选一条检查规则在练习项目中验证。",
+        "配置需要维护，模型调用可能收费。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/affaan-m/ECC",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "07  Skills · 用现成设计示例制作服务介绍页",
+        "12 月 22 日 · 创业工具 · 今日新增 505 星",
+        "适合把报价、样例和交付范围排在同一页。",
+        "MengTo/Skills",
+        "用一项服务和一张对比图试排手机版。",
+        "使用示例素材前检查授权。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/MengTo/Skills",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "08  knolo-core · 让不同助手引用同一版资料",
+        "12 月 22 日 · 工作 AI · 今日新增 471 星",
+        "把一套规则打包，方便团队核对助手用了哪个版本。",
+        "HiveForensics-AI/knolo-core",
+        "用两版虚构报价表测试版本切换。",
+        "要配置本地工具，适合多人协作。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/HiveForensics-AI/knolo-core",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "09  jcode · 同时运行多个编程助手",
+        "12 月 22 日 · 其他工具 · 今日新增 442 星",
+        "可以把写测试和检查文档分开处理。",
+        "1jehuang/jcode",
+        "先用两个互不改写同一文件的任务。",
+        "并发会增加模型用量，先设预算。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/1jehuang/jcode",
+        "打开仓库"
+      ],
+      [
+        "GitHub 每日 Top 10",
+        "10  skills · 生成图片和视频前先估价",
+        "12 月 22 日 · 创业工具 · 今日新增 115 星",
+        "适合给客户做素材方案时比较生成成本。",
+        "scenario-labs/skills",
+        "先取一张样图的价格，再计算多次修改的成本。",
+        "需要 Scenario 服务，生成可能收费。",
+        "项目说明来自仓库，未安装实测。",
+        "",
+        "https://github.com/scenario-labs/skills",
+        "打开仓库"
+      ]
+    ]
+  },
   {
     "date": "2026-12-21",
     "items": [
@@ -512,11 +754,14 @@ function render(filter='全部'){
  $('.hero b').textContent=items[0][0];$('.hero h2').textContent=items[0][1];$('.hero p').textContent=items[0][3];
  $('nav').replaceChildren();list.replaceChildren();
  for(const cat of new Set(['全部',...items.map(i=>i[0])])){
- const b=button($('nav'),cat+' · '+items.filter(i=>cat==='全部'||i[0]===cat).length,()=>render(cat)); b.classList.toggle('active',filter===cat);b.setAttribute('aria-pressed',filter===cat)}
+ const b=button($('nav'),cat==='GitHub 每日 Top 10'?cat:cat+' · '+items.filter(i=>cat==='全部'||i[0]===cat).length,()=>render(cat)); b.classList.toggle('active',filter===cat);b.setAttribute('aria-pressed',filter===cat)}
  items.forEach(([cat,title,meta,desc,who,doit,price,check,msg,url,label,x],i)=>{
  if(filter!=='全部'&&filter!==cat)return;
+ if(cat==='GitHub 每日 Top 10'&&!list.querySelector('.ranking')){
+ const head=el(list,'section',null,'ranking');head.id='github';el(head,'h2',cat);el(head,'p','从当日趋势榜精选办公、创业和其他实用项目，按入选项目当日新增星标排序。星标反映关注度。');link(head,'https://github.com/trending?since=daily','GitHub 原榜')
+ }
  const article=el(list,'article'),detail=el(article,'details'),s=el(detail,'summary');
- if(!i&&filter==='全部')article.hidden=true;el(s,'em',cat);const intro=el(s,'div');el(intro,'small',meta);el(intro,'h3',title);el(intro,'p',desc);
+ if(!i&&filter==='全部')article.hidden=true;el(s,'em',cat==='GitHub 每日 Top 10'?meta.split('·').pop():cat);const intro=el(s,'div');el(intro,'small',cat==='GitHub 每日 Top 10'?meta.split('·').slice(0,2).join('·'):meta);el(intro,'h3',title);el(intro,'p',desc);
  const body=el(detail,'div',null,'body');
  [who,doit,price,check].forEach((v,k)=>{if(!v)return;const row=el(body,'div',null,'step');el(row,'b',(cat==='变现方法与实操'?['客户需求','做法','报价与收款','验收与后续']:cat==='X 博主谈赚钱'?['背景','做法','收入','局限']:['适用范围','用法','费用','限制'])[k]);el(row,'span',v)});
  if(msg){const sample=el(body,'div',null,'sample');el(sample,'b',cat==='AI 动态'?'命令':'沟通示例');const copy=el(sample,'p',msg);
