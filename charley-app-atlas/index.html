@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Charley Team · 应用 AI 知识库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#14233d;font:16px/1.6 system-ui,sans-serif}main{width:min(92%,620px);margin:10vh auto}header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#51617b}header b{letter-spacing:2px}article{background:white;border:1px solid #dee4ed;border-radius:24px;margin:24px 0;padding:clamp(24px,6vw,48px);box-shadow:0 14px 44px #15274409}small{color:#156e60;background:#e2f6ee;border-radius:20px;padding:5px 12px}h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:10px 0}h2{color:#325cc7;font-size:16px;margin:0}p,footer{color:#54647c;font-size:14px}hr{border:none;border-top:1px solid #e3e8ef;margin:28px 0}label{font-weight:600;font-size:14px}input,button{width:100%;border-radius:10px;padding:14px;font:inherit;margin-top:10px}input{border:1px solid #bbc7d9}button{background:#214ec6;color:white;border:0;cursor:pointer;font-weight:600}button:hover{background:#163b9c}#lock{background:transparent;color:#3159b7}#msg{color:#b23525}a{color:#3159b7}kbd{background:#eef2fa;padding:3px 6px;border-radius:4px}
+</style><main><header><b>NICK HAN / 2027</b><small>仅限本机</small></header><article>
+<h2>Charley Team</h2><h1>应用 AI 知识库</h1><p>检索应用、查找关联项目和交接文档，查看相似项目推荐。</p><hr>
+<form><label for="key">个人目录访问码</label><input type="password" id="key" autocomplete="off" required placeholder="输入原有访问码"><button>解锁本机入口</button><div id="msg" role="alert"></div></form>
+<section hidden><label for="path">知识库文件路径</label><input readonly id="path"><button id="copy">复制路径</button><p>在原电脑上按 <kbd>Win + R</kbd>，粘贴路径后按回车，即可打开知识库。</p><button id="lock">重新锁定</button></section></article>
+<footer>项目数据仅保存在本机<a href="../hub/">个人目录 ↗</a></footer></main>
+<script>
+const $=s=>document.querySelector(s),decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),config={"salt":"Htf6REy/6+ZzNHh0mQUkPA==","iv":"JynNNUWfgWSpVlCC","box":"PmCoKN7Eh3gfm4uEa9JQdwblWu4S6tGNzR4hPavMhKJz5noEgRyl4o2YpWbOO/jMxqgqkcVTeSfESc6wurQ/6worjMwfbQjJKE3GZl9aa/QkfmwQGtXhlg=="};
+let version=0;
+$('form').onsubmit=async e=>{
+ e.preventDefault();const id=++version;$('#msg').textContent='';
+ try{
+ const api=crypto.subtle,raw=new TextEncoder().encode($('#key').value.trim());$('#key').value='';
+ const base=await api.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
+ const key=await api.deriveKey({name:'PBKDF2',salt:decode(config.salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const path=await api.decrypt({name:'AES-GCM',iv:decode(config.iv)},key,decode(config.box));
+ if(version!==id)return;$('#path').value=new TextDecoder().decode(path);$('form').hidden=true;$('section').hidden=false;$('#copy').focus()
+ }catch{if(version===id)$('#msg').textContent='无法解锁，请检查访问码并使用最新版浏览器。'}
+};
+$('#path').onclick=()=>$('#path').select();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#path').value);$('#copy').textContent='已复制'}catch{$('#path').select();$('#copy').textContent='请按 Ctrl + C 复制'}};
+function lock(){version++;$('#path').value=$('#key').value='';$('form').hidden=false;$('section').hidden=true;$('#copy').textContent='复制路径';$('#msg').textContent=''}
+$('#lock').onclick=lock;window.onpagehide=lock;
+</script></html>
